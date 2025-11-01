@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Lutzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #0d0d0d;
+            color: #fff;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e91e63;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #e91e63;
+        }
+
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            background: url('./img/img paula fundo.jpeg') center/contain no-repeat;
+            background-color: #000;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin: 0;
+        }
+
+        .hero-content p {
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            background-color: #e91e63;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #ff4081;
+            transform: scale(1.05);
+        }
+
+        .sobre {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 10%;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .sobre-img img {
+            width: 350px;
+            border-radius: 10px;
+        }
+
+        .sobre-texto {
+            max-width: 500px;
+        }
+
+        .servicos {
+            text-align: center;
+            padding: 80px 10%;
+            background-color: #111;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            width: 280px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            background-color: #222;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .card h3 {
+            color: #e91e63;
+            margin-top: 15px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .conteudo-modal {
+            background-color: #1c1c1c;
+            margin: 10% auto;
+            padding: 20px;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+            color: #fff;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .fechar {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #e91e63;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #444;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #e91e63;
+        }
+
+        .contato {
+            text-align: center;
+            padding: 60px 10%;
+            background-color: #0d0d0d;
+        }
+
+        .whatsapp-btn {
+            background-color: #e91e63;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .whatsapp-btn i {
+            font-size: 1.2rem;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #ff4081;
+            transform: scale(1.05);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #000;
+            font-size: 0.9rem;
+        }
+        #endereço {
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">Studio<span>Lutzer</span></div>
+        <nav class="nav">
+            <a href="#home">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Realce sua Beleza</h1>
+            <p>Extensão de cílios e sobrancelhas com elegância e perfeição.</p>
+            <a href="#contato" class="btn">Agende agora</a>
+        </div>
+    </section>
+
+    <section id="sobre" class="sobre">
+        <div class="sobre-img">
+            <img src="./img/foto colocar.jpeg" alt="Estúdio de cílios">
+        </div>
+        <div class="sobre-texto">
+            <h2>Sobre nós</h2>
+            <p>Somos um estúdio especializado em beleza e estética, oferecendo conforto, qualidade e um ambiente
+                pensado para o seu bem-estar. Nossa missão é realçar a sua beleza com técnicas seguras e profissionais.
+            </p>
+        </div>
+    </section>
+
+    <section id="servicos" class="servicos">
+        <h2>Nossos Serviços</h2>
+        <div class="cards">
+            <div class="card" onclick="abrirModal('modalManicure')">
+                <img src="./img/manicure.png" alt="Manicure e Pedicure">
+                <h3>Manicure Pedicure</h3>
+                <p>Cuide das suas mãos e pés com carinho e perfeição.</p>
+            </div>
+
+            <div class="card" onclick="abrirModal('modalVolume')">
+                <img src="./img/foto cilios.jpeg" alt="Cílios Volume">
+                <h3>Lash Designer</h3>
+                <p>Volume intenso e marcante para um olhar poderoso.</p>
+            </div>
+
+            <div class="card" onclick="abrirModal('modalSobrancelha')">
+                <img src="./img/sobrancelhha.jpeg" alt="Designer de Sobrancelhas">
+                <h3>Designer de Sobrancelhas</h3>
+                <p>Perfeito para realçar seu olhar com harmonia e precisão.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MODAIS ===== -->
+    <div id="modalManicure" class="modal">
+        <div class="conteudo-modal">
+            <span class="fechar" onclick="fecharModal('modalManicure')">&times;</span>
+            <h3>Manicure e Pedicure - Tabela de Preços</h3>
+            <table>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Preço</th>
+                </tr>
+                <tr>
+                    <td>Pé e Mão</td>
+                    <td>R$60,00</td>
+                </tr>
+                <tr>
+                    <td>Pé ou Mão</td>
+                    <td>R$35,00</td>
+                </tr>
+                <tr>
+                    <td>Somente Cutilagem (Cada)</td>
+                    <td>R$25,00</td>
+                </tr>
+                <tr>
+                    <td>Somente Esmaltação (Cada)</td>
+                    <td>R$20,00</td>
+                </tr>
+                <tr>
+                    <td>Mão + Esmaltação em Gel</td>
+                    <td>R$70,00</td>
+                </tr>
+                <tr>
+                    <td>Spa dos Pés</td>
+                    <td>R$60,00</td>
+                </tr>
+                <tr>
+                    <td>Plástica dos Pés</td>
+                    <td>R$85,00</td>
+                </tr>
+                <tr>
+                    <td>Aplicação de Unha Postiça</td>
+                    <td>R$75,00</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div id="modalVolume" class="modal">
+        <div class="conteudo-modal">
+            <span class="fechar" onclick="fecharModal('modalVolume')">&times;</span>
+            <h3>Lash Designer - Tabela de Preços</h3>
+            <table>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Aplicação</th>
+                    <th>Manutenção</th>
+                </tr>
+                <tr>
+                    <td>Brasileiro</td>
+                    <td>R$130,00</td>
+                    <td>R$95,00</td>
+                </tr>
+                <tr>
+                    <td>5D</td>
+                    <td>R$150,00</td>
+                    <td>R$110,00</td>
+                </tr>
+                <tr>
+                    <td>Volume Fox</td>
+                    <td>R$180,00</td>
+                    <td>R$130,00</td>
+                </tr>
+                <tr>
+                    <td>Volume Russo</td>
+                    <td>R$170,00</td>
+                    <td>R$120,00</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div id="modalSobrancelha" class="modal">
+        <div class="conteudo-modal">
+            <span class="fechar" onclick="fecharModal('modalSobrancelha')">&times;</span>
+            <h3>Designer de Sobrancelhas - Tabela de Preços</h3>
+            <table>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Preço</th>
+                </tr>
+                <tr>
+                    <td>Designer Simples</td>
+                    <td>R$35,00</td>
+                </tr>
+                <tr>
+                    <td>Designer com Henna</td>
+                    <td>R$50,00</td>
+                </tr>
+                <tr>
+                    <td>Hidragloss</td>
+                    <td>R$130,00</td>
+                </tr>
+                <tr>
+                    <td>Spa Labial</td>
+                    <td>R$30,00</td>
+                </tr>
+                <tr>
+                    <td>Buço</td>
+                    <td>R$18,00</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <section id="contato" class="contato">
+        <h2>Entre em Contato</h2>
+        <p>Agende seu horário e venha viver essa experiência.</p>
+        <a href="https://wa.me/5534998930586" class="btn whatsapp-btn" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+    </section>
+
+    <section id="endereço">Rua José Lima Wanderley 475 - Uberlândia - MG
+
+    </section> 
+
+    <footer class="footer">
+        <p>© Desenvolvido por Ricardo Lutzer! Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+        function fecharModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+        window.onclick = function (event) {
+            const modais = document.querySelectorAll('.modal');
+            modais.forEach(modal => {
+                if (event.target === modal) modal.style.display = 'none';
+            });
+        }
+    </script>
+
+</body>
+
+</html>
